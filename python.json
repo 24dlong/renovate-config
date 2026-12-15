@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>24dlong/renovate-config//base.json"],
+  "packageRules": [
+    {
+      "description": "Group the Python and uv pins so the Dockerfile, .mise.toml and requires-python move in one PR (minimumReleaseAge still applies)",
+      "matchPackageNames": ["python", "uv", "ghcr.io/astral-sh/uv"],
+      "groupName": "python-toolchain"
+    }
+  ]
+}
