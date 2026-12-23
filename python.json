@@ -6,6 +6,12 @@
       "description": "Group the Python and uv pins so the Dockerfile, .mise.toml and requires-python move in one PR (minimumReleaseAge still applies)",
       "matchPackageNames": ["python", "uv", "ghcr.io/astral-sh/uv"],
       "groupName": "python-toolchain"
+    },
+    {
+      "description": "Skip minimum release age for our own Python packages",
+      "matchDatasources": ["pypi"],
+      "matchRegistryUrls": ["https://dlong-081924037451.d.codeartifact.us-east-2.amazonaws.com/pypi/**"],
+      "minimumReleaseAge": "0 days"
     }
   ]
 }
