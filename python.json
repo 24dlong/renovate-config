@@ -15,9 +15,8 @@
       "overridePackageName": "astral-sh/uv"
     },
     {
-      "description": "A release of ours that pyproject.toml already allows still needs a PR that updates uv.lock. Renovate's default for Python would skip it",
+      "description": "A release that pyproject.toml already allows still needs a PR that updates uv.lock, which is what gets deployed. Renovate's default for Python would skip it",
       "matchDatasources": ["pypi"],
-      "matchRegistryUrls": ["https://dlong-081924037451.d.codeartifact.us-east-2.amazonaws.com/pypi/**"],
       "rangeStrategy": "update-lockfile"
     }
   ]
