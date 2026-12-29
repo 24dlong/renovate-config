@@ -33,14 +33,6 @@
       "description": "Skip minimum release age for our own packages",
       "matchRegistryUrls": ["https://dlong-081924037451.d.codeartifact.us-east-2.amazonaws.com/**"],
       "minimumReleaseAge": "0 days"
-    },
-    {
-      "description": "Our own libraries get their own PR, exempt from the concurrent limit, so a failing third-party update cannot hold them back",
-      "matchRegistryUrls": ["https://dlong-081924037451.d.codeartifact.us-east-2.amazonaws.com/**"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "groupName": "shared-libraries",
-      "prConcurrentLimit": 0,
-      "branchConcurrentLimit": 0
     }
   ]
 }
