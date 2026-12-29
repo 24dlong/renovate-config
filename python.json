@@ -4,14 +4,20 @@
   "packageRules": [
     {
       "description": "Group the Python and uv pins so the Dockerfile, .mise.toml and requires-python move in one PR (minimumReleaseAge still applies)",
-      "matchPackageNames": ["python", "uv", "ghcr.io/astral-sh/uv"],
+      "matchDepNames": ["python", "uv", "uv_build", "ghcr.io/astral-sh/uv"],
       "groupName": "python-toolchain"
     },
     {
-      "description": "Skip minimum release age for our own Python packages",
+      "description": "ghcr.io gives no release date, so the uv image would stay pending for ever. Take its versions from uv's releases, like the other uv pins",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/astral-sh/uv"],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "astral-sh/uv"
+    },
+    {
+      "description": "A release that pyproject.toml already allows still needs a PR that updates uv.lock, which is what gets deployed. Renovate's default for Python would skip it",
       "matchDatasources": ["pypi"],
-      "matchRegistryUrls": ["https://dlong-081924037451.d.codeartifact.us-east-2.amazonaws.com/pypi/**"],
-      "minimumReleaseAge": "0 days"
+      "rangeStrategy": "update-lockfile"
     }
   ]
 }

@@ -30,8 +30,8 @@
       "addLabels": ["major"]
     },
     {
-      "description": "Skip minimum release age for private registry packages",
-      "matchRegistryUrls": ["https://dlong-081924037451.d.codeartifact.us-east-2.amazonaws.com"],
+      "description": "Skip minimum release age for our own packages",
+      "matchRegistryUrls": ["https://dlong-081924037451.d.codeartifact.us-east-2.amazonaws.com/**"],
       "minimumReleaseAge": "0 days"
     }
   ]
