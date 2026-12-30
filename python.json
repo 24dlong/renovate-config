@@ -18,6 +18,14 @@
       "description": "A release that pyproject.toml already allows still needs a PR that updates uv.lock, which is what gets deployed. Renovate's default for Python would skip it",
       "matchDatasources": ["pypi"],
       "rangeStrategy": "update-lockfile"
+    },
+    {
+      "description": "service-users ships database migrations, which are still run by hand: open its PR only when ticked on the Dependency Dashboard, so it takes no PR slot before then, and never merge it on its own",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["service-users"],
+      "groupName": "service-users",
+      "dependencyDashboardApproval": true,
+      "automerge": false
     }
   ]
 }
